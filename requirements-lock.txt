@@ -1,0 +1,14 @@
+# SafeZone Moto API - test edilmis (XGBoost modeliyle calistigi dogrulanmis) surumler.
+# start_backend.bat setup bu dosyayi venv'e kurar. Genis surum araliklari: requirements.txt
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn==0.42.0
+pydantic==2.12.5
+pydantic_core==2.41.5
+httpx==0.28.1
+xgboost==3.2.0
+scikit-learn==1.8.0
+scipy==1.17.1
+pandas==3.0.3
+numpy==2.4.3
+joblib==1.5.3

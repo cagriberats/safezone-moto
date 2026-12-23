@@ -1,58 +1,58 @@
-# Road Surface Anomaly & Pothole Detection Pipeline
+# SafeZone Moto
 
-An end-to-end Machine Learning pipeline for real-time road condition monitoring and pothole detection using vehicle IMU (Inertial Measurement Unit) telemetry and spatial GPS coordinates.
+Motosiklet sürücüleri için yol tehlikesi ve güvenli rota sunucusu. ESP32 + MPU6050 sensöründen gelen titreşimi XGBoost modeliyle değerlendirir, tehlikeleri SQLite'a kaydeder ve Kocaeli için **en hızlı** ile **en güvenli** (en az çukurlu) rotayı hesaplar.
 
----
+> **Deneme projesidir.** Gerçek sürüş güvenliği için kullanmayın. Bu depo sunucu tarafını içerir; Android uygulaması ve ESP32 yazılımı burada değildir.
 
-## Executive Summary
+## Nasıl çalışır?
 
-Road infrastructure monitoring traditionally relies on costly manual inspections. This project implements an automated, data-driven system that leverages dynamic vehicle sensor telemetry (3-axis Accelerometer, 3-axis Gyroscope, Speed, GPS) to classify road conditions and pinpoint anomalies in real time.
+```
+ESP32 + MPU6050 --Bluetooth--> Android uygulaması --/predict--> model
+                                      |--/hazards--> SQLite kayıtları
+                                      '--/route----> en hızlı ve en güvenli rota
+```
 
-By transforming raw high-frequency signal logs into domain-specific vibration intensity features, the pipeline achieves an Accuracy of 80.90% and an ROC-AUC Score of 0.8996 using an XGBoost Classifier.
+| Klasör / dosya | Görevi |
+|---|---|
+| `api.py` | FastAPI uygulaması. `/predict`: 10 ölçüm + hız → 14 özellik → model |
+| `hazards/` | Tehlike kayıtları, yakındakileri bulma, Kocaeli sınır kontrolü |
+| `routing/` | OpenStreetMap yol ağı ve rota hesabı |
+| `ble_bridge.py` | Emülatör için: ESP32 verisini bilgisayarın Bluetooth'undan uygulamaya taşır |
+| `model_goruntule.py` | Modelin 100 karar ağacını tarayıcıda gösterir (`modeli_ac.bat`) |
+| `scripts/route_benchmark.py` | Hızlı ve güvenli rotayı çok sayıda yolculukta karşılaştırır |
+| `tests/` | Otomatik testler |
 
----
+**En güvenli rota:** süresi en hızlı rotanın en fazla %30 üstünde olan rotalar içinde en az çukurdan geçendir. `other` (diğer tehlike) kayıtları yalnızca haritada görünür, rotayı etkilemez.
 
-## Dataset Architecture
+## Kurulum (Windows, Python 3.11)
 
-The project processes smartphone/IoT sensor logs structured across drive trips:
-* Inertial Measurement Unit (IMU): 3-Axis Linear Acceleration (accelerometerX, Y, Z), 3-Axis Angular Velocity (gyroX, Y, Z).
-* Spatial & Kinematic Context: latitude, longitude, speed, and timestamp.
-* Ground Truth Annotations: Binary classification target (0: Normal Road Surface, 1: Pothole / Road Anomaly).
+```bat
+start_backend.bat setup
+start_backend.bat
+```
 
----
+Kontrol: <http://127.0.0.1:8000/health>, API dokümanı: <http://127.0.0.1:8000/docs>
 
-## Key Pipeline Features
+Testler:
 
-1. Automated File Parsing & Ingestion: Multi-directory traversal and automated sample alignment.
-2. Kinematic Feature Engineering:
-   * Total Accelerometer Vector Magnitude: accel_mag = sqrt(ax^2 + ay^2 + az^2)
-   * Total Gyroscope Vector Magnitude: gyro_mag = sqrt(gx^2 + gy^2 + gz^2)
-   * Rolling Window Variance: 10-sample rolling standard deviations (accel_z_std, gyro_mag_std) capturing transient suspension shocks and vehicle body roll/pitch instability.
-3. Model Evaluation & Feature Importance Analysis: Stratified dataset partitioning, evaluation via Precision/Recall/ROC-AUC, and feature contribution ranking.
-4. Model Export & Artifact Persistence: Serialized model binaries (.joblib) and spatial prediction output logs (.csv).
+```bat
+venv\Scripts\python.exe -m unittest discover -s tests
+```
 
----
+## Ölçülen sonuçlar
 
-## Model Performance
+60 yapay çukur ve 300 yolculukla yapılan karşılaştırmada güvenli rota %95 daha az çukurdan geçti; süre artışı ortanca %10, en fazla %29 oldu.
 
-* Classification Model: XGBoost Classifier
-* Overall Accuracy: 80.90%
-* ROC-AUC Score: 0.8996
-* Normal Road Precision / Recall: 0.80 / 0.86
-* Pothole Precision / Recall: 0.82 / 0.75
+## Bilinen sınırlar
 
-### Feature Importance Insights
-Engineered features—specifically gyro_mag_std (angular velocity variance) and accel_z_std (vertical shock variance)—emerged as primary predictive drivers, outperforming raw directional channels.
+- Modelin %80,9 test doğruluğu büyük olasılıkla iyimserdir: etiketler yolculuk bazında verilmiş, aynı yolculuğun komşu satırları hem eğitime hem teste düşmüştür.
+- Model yanlış alarm verebilir; hız ve sensörün duruş açısı kararı etkiler.
+- Rota süreleri canlı trafik içermez.
+- API'de kimlik doğrulama yoktur. İnternete açmayın, yalnızca yerel ağda kullanın.
 
----
+## Kaynaklar
 
-## Repository Structure
-
-├── data/                       # Sensor logs and raw CSV datasets
-├── notebooks/                  # Colab / Jupyter development notebook
-├── models/                     # Exported model artifacts (.joblib)
-├── output/                     # Spatial prediction logs (.csv)
-├── README.md                   # Project documentation
-└── requirements.txt            # Python dependencies
-
----
+- **Model, eğitim notebook'u, sunum ve tahmin çıktısı:** [Anna Kyloni, pothole-road-anomaly-telemetry-ml](https://github.com/Anna-Kyloni/pothole-road-anomaly-telemetry-ml). Yazarının izniyle eklenmiştir; ayrıntılar [MODEL.md](MODEL.md) dosyasında.
+- **Eğitim verisi:** Kaggle, `dextergoes/pothole-sensor-data`
+- **Kocaeli il sınırı:** [geoBoundaries](https://www.geoboundaries.org) (OpenStreetMap kaynaklı)
+- **Yol ağı ve harita verisi:** © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL 1.0. `routing/data/kocaeli_graph.npz` bu veriden türetilmiştir.

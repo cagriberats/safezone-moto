@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# SafeZone hazards veritabani (yerel veri, git'e eklenmez)
+safezone.db
+safezone.db-journal
+
+# Test veritabanlari
+safezone_test*.db
+test_*.db
+logs/
+
+# Ham OSM yol verisi (34 MB, yeniden indirilebilir); islenmis kocaeli_graph.npz tutulur
+routing/data/kocaeli_roads.json
+
+kayitlar/
+
+# modeli_ac.bat her calistiginda yeniden uretir
+model_goruntule.html

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çukur modeli</title>
+<style>
+body{margin:0;font:15px/1.5 "Segoe UI",sans-serif;color:#1c2430;background:#f5f6f8}
+main{max-width:1500px;margin:auto;padding:20px}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 10px}
+p{margin:4px 0 12px;color:#556070}
+section{background:#fff;border:1px solid #dde1e7;border-radius:8px;padding:16px;margin-top:16px}
+.cols{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.cols section{min-width:0}
+label.f{display:grid;grid-template-columns:1fr 120px;align-items:center;margin:5px 0;font-size:14px}
+input,select,button{font:inherit;padding:4px 7px;border:1px solid #b9c1cc;border-radius:5px;background:#fff;color:inherit}
+button{cursor:pointer}
+.res{font-size:22px;font-weight:600}.bad{color:#b3261e}.ok{color:#1b6e3c}
+.bar{display:grid;grid-template-columns:130px 1fr 55px;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar i{display:block;height:12px;background:#4a6fa5;border-radius:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#tree{overflow:auto;max-height:75vh;border:1px solid #e4e7ec}
+svg text{font:12px "Segoe UI",sans-serif;fill:#1c2430}
+svg path{fill:none;stroke:#c3cad4}svg path.on{stroke:#d9730d;stroke-width:3}
+svg .on text{font-weight:700}
+ol{margin:0;padding-left:22px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Çukur modeli: xgboost_pothole_detector.joblib</h1>
+<p id="info"></p>
+<div class="cols">
+<div>
+<section><h2>Değerleri gir</h2>
+<div class="row"><button id="prev">Önceki</button><button id="next">Sonraki örnek</button></div>
+<p id="sample"></p><div id="inputs"></div></section>
+<section><h2>Özelliklerin önemi</h2><div id="imp"></div></section>
+</div>
+<div>
+<section><h2>Modelin kararı</h2><div class="res" id="res"></div><p id="sum"></p></section>
+<section><h2>Karar ağacı</h2>
+<div class="row"><label>Ağaç <input id="num" type="number" min="1" style="width:70px"></label>
+<input id="range" type="range" min="1" style="flex:1;min-width:150px" aria-label="Ağaç seç"></div>
+<p>Turuncu yol, soldaki değerlerin bu ağaçta izlediği yoldur. Üst dal "evet", alt dal "hayır". Artı puan çukura, eksi puan normal yola iter.</p>
+<ol id="path"></ol><p id="leaf"></p><div id="tree"></div></section>
+</div></div>
+</main>
+<script>
+const M=__MODEL__,$=id=>document.getElementById(id),f=Math.fround;
+const idx=Object.fromEntries(M.features.map((n,i)=>[n,i]));
+let shown=null,cur=0,tree=0,x=[...M.samples[0].x];
+const n2=(v,d=4)=>(+v.toFixed(d)).toString();
+function walk(t,x){const path=[];let n=t;
+  while(n.leaf===undefined){const v=x[idx[n.split]];
+    const next=Number.isNaN(v)?n.missing:(f(v)<f(n.split_condition)?n.yes:n.no);
+    path.push({n,v,yes:next===n.yes});n=n.children.find(c=>c.nodeid===next)}
+  return{path,leaf:n}}
+function predict(x){const s=M.trees.reduce((a,t)=>a+walk(t,x).leaf.leaf,M.base);return{s,p:1/(1+Math.exp(-s))}}
+function draw(t,on){let row=0,out="";const W=205,H=22;
+  (function place(n,d){n.X=d*W+10;
+    if(n.leaf!==undefined){n.Y=row++*H+20;return}
+    const c=[n.yes,n.no].map(i=>n.children.find(k=>k.nodeid===i));c.forEach(k=>place(k,d+1));n.kids=c;n.Y=(c[0].Y+c[1].Y)/2})(t,0);
+  let lines="",hot="";
+  (function go(n){const hit=on.has(n.nodeid);
+    if(n.kids)for(const k of n.kids){const a=n.X+150,h=on.has(k.nodeid);
+      const p=`<path class="${h?"on":""}" d="M${a} ${n.Y}C${a+35} ${n.Y} ${k.X-40} ${k.Y} ${k.X-5} ${k.Y}"/>`;h?hot+=p:lines+=p;go(k)}
+    const leaf=n.leaf!==undefined,txt=leaf?(n.leaf>0?"+":"")+n2(n.leaf,3):`${n.split} &lt; ${n2(n.split_condition,3)}`;
+    out+=`<g class="${hit?"on":""}"><rect x="${n.X-5}" y="${n.Y-10}" width="${leaf?62:160}" height="20" rx="4" fill="${leaf?(n.leaf>0?"#f8d9d5":"#d6eddd"):"#e9eef6"}" stroke="${hit?"#d9730d":"none"}" stroke-width="2"/><text x="${n.X}" y="${n.Y+4}">${txt}</text></g>`})(t);
+  $("tree").innerHTML=`<svg width="${6*W+90}" height="${row*H+30}" role="img" aria-label="Karar ağacı">${lines}${hot}${out}</svg>`;
+  if(shown!==t){shown=t;$("tree").scrollTo(0,t.Y-$("tree").clientHeight/2)}}
+function render(){const r=predict(x),bad=r.p>=.5;
+  $("res").className="res "+(bad?"bad":"ok");
+  $("res").textContent=(bad?"ROAD_ANOMALY (bozuk yol)":"NORMAL_ROAD (normal yol)")+`, güven %${((bad?r.p:1-r.p)*100).toFixed(1)}`;
+  $("sum").textContent=`Çukur olasılığı %${(r.p*100).toFixed(1)}. Toplam puan ${n2(r.s,3)} = başlangıç ${n2(M.base,3)} + ${M.trees.length} ağacın puanı ${n2(r.s-M.base,3)}`;
+  const w=walk(M.trees[tree],x);
+  $("path").innerHTML=w.path.map(s=>`<li>${s.n.split} &lt; ${n2(s.n.split_condition)} mi? Değer ${n2(s.v)}: <b>${s.yes?"evet":"hayır"}</b></li>`).join("");
+  $("leaf").textContent=`Bu ağacın puanı: ${n2(w.leaf.leaf)}`;
+  draw(M.trees[tree],new Set([...w.path.map(s=>s.n.nodeid),w.leaf.nodeid]));
+  $("num").value=$("range").value=tree+1}
+function load(i){cur=(i+M.samples.length)%M.samples.length;const s=M.samples[cur];x=[...s.x];
+  $("sample").textContent=`Test verisinden örnek ${cur+1}/${M.samples.length}. Gerçek etiketi: ${s.label?"çukur":"normal"}.`;
+  M.features.forEach((_,k)=>$("i"+k).value=n2(x[k],5));render()}
+$("info").textContent=`${M.trees.length} karar ağacı, ${M.features.length} özellik, en fazla ${M.params.max_depth} soru, öğrenme hızı ${M.params.learning_rate}.`;
+$("inputs").innerHTML=M.features.map((n,k)=>`<label class="f">${n}<input id="i${k}" type="number" step="any"></label>`).join("");
+M.features.forEach((_,k)=>$("i"+k).oninput=e=>{if(e.target.value==="")return;x[k]=+e.target.value;$("sample").textContent="Değerler elle değiştirildi.";render()});
+const mx=Math.max(...M.importance);
+$("imp").innerHTML=M.features.map((n,i)=>[n,M.importance[i]]).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/mx*100}%"></i><span>%${(v*100).toFixed(1)}</span></div>`).join("");
+$("range").max=$("num").max=M.trees.length;
+for(const id of["num","range"])$(id).oninput=e=>{const v=Math.round(+e.target.value);if(v>=1&&v<=M.trees.length){tree=v-1;render()}};
+$("prev").onclick=()=>load(cur-1);$("next").onclick=()=>load(cur+1);
+load(0);
+</script></body></html>
