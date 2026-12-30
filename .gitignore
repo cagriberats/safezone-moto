@@ -1,22 +1,28 @@
-# Python
-__pycache__/
-*.pyc
-venv/
-.venv/
+# Bilgisayara özel ya da gizli olabilecek dosyalar
+local.properties
+.env
+*.jks
+*.keystore
+google-services.json
 
-# SafeZone hazards veritabani (yerel veri, git'e eklenmez)
-safezone.db
-safezone.db-journal
-
-# Test veritabanlari
-safezone_test*.db
-test_*.db
+# Yerel veri: konum içeren kayıtlar
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+kayitlar/
 logs/
 
-# Ham OSM yol verisi (34 MB, yeniden indirilebilir); islenmis kocaeli_graph.npz tutulur
-routing/data/kocaeli_roads.json
+# Üretilen dosyalar
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+venv/
+__pycache__/
+*.apk
+*.aab
 
-kayitlar/
-
-# modeli_ac.bat her calistiginda yeniden uretir
-model_goruntule.html
+.DS_Store
+Thumbs.db

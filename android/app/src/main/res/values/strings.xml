@@ -1,0 +1,255 @@
+<resources>
+    <string name="app_name">SafeZone Moto</string>
+
+    <!-- Genel -->
+    <string name="back">Geri</string>
+    <string name="demo">DEMO</string>
+    <string name="unknown">Bilinmiyor</string>
+    <string name="not_defined">Tanımlanmadı</string>
+
+    <!-- Bağlantı durumları -->
+    <string name="status_disconnected">Bağlı değil</string>
+    <string name="status_connected">Bağlı</string>
+    <string name="status_demo">Demo veri</string>
+    <string name="status_no_permission">İzin yok</string>
+    <string name="status_searching">Sinyal aranıyor</string>
+
+    <!-- Tehlike kaynakları -->
+    <string name="source_user_report">Kullanıcı bildirimi</string>
+    <string name="source_model">Model tespiti</string>
+    <string name="source_test">Test verisi</string>
+
+    <!-- Yol durumu -->
+    <string name="road_idle">Beklemede</string>
+    <string name="road_normal">Normal yol</string>
+    <string name="road_rough">Bozuk zemin</string>
+    <string name="road_pothole">Çukur algılandı</string>
+
+    <!-- Tehlike türleri -->
+    <string name="hazard_pothole">Çukur</string>
+    <string name="hazard_rough_road">Bozuk yol</string>
+    <string name="hazard_other">Diğer tehlike</string>
+
+    <!-- Ana ekran -->
+    <string name="home_speed_unit">km/sa</string>
+    <string name="home_gps">GPS</string>
+    <string name="home_esp32">ESP32 sensör</string>
+    <string name="home_road_analysis">Yol analizi</string>
+    <string name="home_voice">Sesli komut</string>
+    <string name="home_marks">İşaretler</string>
+    <string name="voice_off">Kapalı</string>
+    <string name="voice_starting">Başlatılıyor…</string>
+    <string name="voice_listening">Dinliyor: \"bildir\"</string>
+    <string name="voice_unavailable">Bu cihazda yok</string>
+    <string name="voice_no_turkish">Türkçe desteklenmiyor</string>
+    <string name="voice_network_error">İnternet hatası, deneniyor</string>
+    <string name="mark_placed">Bildir algılandı: işaret kondu (%1$d)</string>
+    <string name="mark_no_location">Bildir algılandı ama konum yok: işaret konmadı</string>
+    <string name="mark_outside_region">Bildir algılandı ama Kocaeli dışındasın: işaret konmadı</string>
+    <string name="mark_question_title">Burada ne vardı?</string>
+    <string name="mark_question_text">Saat %1$s\nSorulacak işaret: %2$d</string>
+    <string name="mark_save_failed">Kaydedilemedi: %1$s Tekrar seçebilirsin.</string>
+    <string name="mark_later">Sonra sor</string>
+    <string name="home_map_preview">Harita önizlemesi\nDokun: haritayı aç</string>
+    <string name="home_start_ride">SÜRÜŞÜ BAŞLAT</string>
+    <string name="home_stop_ride">SÜRÜŞÜ DURDUR</string>
+    <string name="home_map">Harita</string>
+    <string name="home_report">Bildir</string>
+    <string name="home_settings">Ayarlar</string>
+    <string name="home_alert_pothole">DİKKAT: Çukur algılandı</string>
+    <string name="home_demo_note">Hız gerçek GPS verisidir. Yol analizi gerçek ESP32 verisi ile FastAPI /predict (XGBoost) sonucudur; model deneyseldir, yanlış alarm verebilir.</string>
+
+    <!-- Harita ekranı -->
+    <string name="map_title">Harita</string>
+    <string name="map_my_location">Konumum</string>
+    <string name="map_no_hazards">Sunucuda kayıtlı tehlike yok.</string>
+    <string name="map_hazards_loading">Sunucudan yükleniyor…</string>
+    <string name="map_hazards_loaded">Sunucu: %1$d kayıt · son güncelleme %2$s</string>
+    <string name="map_hazards_not_loaded">Tehlikeler yüklenemedi</string>
+    <string name="map_hazards_stale">Haritada son başarılı yüklemedeki kayıtlar gösteriliyor.</string>
+    <string name="map_hazards_truncated">Sunucuda %2$d kayıt var, en yeni %1$d tanesi gösteriliyor.</string>
+    <string name="map_refresh">Yenile</string>
+    <string name="map_auto_retry">Otomatik tekrar deneme: %1$d sn sonra.</string>
+    <string name="map_retry">Tekrar dene</string>
+    <string name="map_send_test">Test kaydı gönder</string>
+    <string name="map_send_test_needs_location">Konum bekleniyor</string>
+    <string name="map_sending">Gönderiliyor…</string>
+    <string name="map_send_test_ok">Kaydedildi (#%1$d)</string>
+    <string name="map_nearby_title">Yakındaki tehlikeler (%1$d m)</string>
+    <string name="map_nearby_waiting">Konum bekleniyor…</string>
+    <string name="map_nearby_empty">Bu yarıçapta kayıtlı tehlike yok.</string>
+    <string name="map_distance_m">%1$d m</string>
+    <string name="map_hazard_speed">%1$d km/sa</string>
+    <string name="map_hazard_score">skor %1$.2f</string>
+    <string name="route_hint">Haritaya uzun bas: varış seç veya çukur ekle.</string>
+    <string name="route_set_destination">Varış yap</string>
+    <string name="route_add_pothole">Çukur ekle</string>
+    <string name="route_pothole_added">Çukur yola eklendi (#%1$d)</string>
+    <string name="route_pothole_no_road">Çukur eklenmedi: en yakın araç yolu %1$d m uzakta. Yolun üstüne bas.</string>
+    <string name="route_fastest">En hızlı yol</string>
+    <string name="route_safest">En güvenli yol</string>
+    <string name="route_same">En hızlı ve en güvenli yol aynı</string>
+    <string name="route_loading">Rota hesaplanıyor…</string>
+    <string name="route_recalculating">Rota yeniden hesaplanıyor…</string>
+    <string name="route_time_note">Süreler tahminidir, canlı trafik içermez.</string>
+    <string name="route_start">Başlat</string>
+    <string name="route_stop">Rotayı bitir</string>
+    <string name="route_cancel">Vazgeç</string>
+    <string name="route_arrived">Varışa ulaştın.</string>
+    <string name="route_toll">ücretli yol</string>
+    <string name="route_km">%1$s km</string>
+    <string name="route_minutes">~%1$d dk</string>
+    <string name="route_hazards">%1$d çukur</string>
+    <string name="route_no_hazard">çukur yok</string>
+    <string name="route_error_no_location">Konumun bilinmiyor: rota bulunduğun yerden başlar. GPS\'i bekle.</string>
+    <string name="route_error_outside">Rota sadece Kocaeli içinde hesaplanır (başlangıç ve varış).</string>
+    <string name="route_error_not_found">Rota bulunamadı: yakında araç yolu olmayabilir. Sunucu eski sürümse start_backend.bat\'ı yeniden başlat.</string>
+    <string name="map_center_on_me">◎ Konumum</string>
+    <string name="map_attribution">© OpenFreeMap · © OpenMapTiles · © OpenStreetMap katkıcıları</string>
+    <string name="map_zoom_in">+</string>
+    <string name="map_zoom_out">−</string>
+    <string name="map_close">Kapat</string>
+    <string name="map_permission_denied">Konum izni verilmedi: harita çalışır ama konumun gösterilmez.</string>
+    <string name="map_permission_grant">İzin ver</string>
+
+    <!-- Bildirim ekranı -->
+    <string name="report_title">Tehlike Bildir</string>
+    <string name="report_choose_type">Tehlike türünü seç</string>
+    <string name="report_send">SUNUCUYA GÖNDER</string>
+    <string name="report_sending">Gönderiliyor…</string>
+    <string name="report_saved">Sunucuya kaydedildi: %1$s (#%2$d)</string>
+    <string name="report_location_ok">Konum alındı, bildirim bu konuma kaydedilecek.</string>
+    <string name="report_location_waiting">Konum bekleniyor… Göndermek için GPS konumu gerekli.</string>
+    <string name="report_no_permission">Konum izni yok: bildirim göndermek için konum gerekli.</string>
+    <string name="report_server_note">Bildirim FastAPI sunucusuna (SQLite) kaydedilir ve haritada görünür. Sunucuda not alanı olmadığı için not girilmez.</string>
+
+    <!-- Ayarlar ekranı -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_bluetooth">Bluetooth (ESP32)</string>
+    <string name="settings_device">Cihaz</string>
+    <string name="settings_connection">Bağlantı</string>
+    <string name="settings_bt_permission">Bluetooth izni</string>
+    <string name="settings_gps">GPS</string>
+    <string name="settings_location_permission">Konum izni</string>
+    <string name="settings_server">Sunucu (FastAPI)</string>
+    <string name="settings_server_url">Adres</string>
+    <string name="settings_permission_granted">Verildi</string>
+    <string name="settings_permission_denied">Verilmedi</string>
+    <string name="settings_grant_location">Konum izni ver</string>
+    <string name="settings_server_last_ok">Son başarılı erişim</string>
+    <string name="settings_server_target_emulator">Emülatör adresi (10.0.2.2 = bu bilgisayar)</string>
+    <string name="settings_server_target_device">Fiziksel cihaz adresi (bilgisayarın Wi-Fi IP\'si)</string>
+    <string name="settings_server_health">Model: %1$s · Veritabanı: %2$s · Bölge: %3$s</string>
+    <string name="settings_model_loaded">yüklü</string>
+    <string name="settings_model_missing">yüklenmedi</string>
+    <string name="settings_server_check">Bağlantıyı test et</string>
+    <string name="settings_server_checking">Kontrol ediliyor…</string>
+    <string name="settings_note">GPS, ESP32 sensör verisi ve sunucudaki tehlike kayıtları gerçek veridir. Yol analizi modeli (XGBoost) deneyseldir.</string>
+
+    <!-- Hizmet bölgesi (Kocaeli) -->
+    <string name="region_outside_map">%1$s dışındasın. GPS çalışmaya devam ediyor, ancak harita %1$s ile sınırlı ve bölge dışı tehlike kaydı oluşturulamaz.</string>
+    <string name="region_outside_short">%1$s dışındasın</string>
+    <string name="region_outside_no_report">%1$s dışındasın: bölge dışı tehlike kaydı oluşturulamaz.</string>
+    <string name="region_outside_nearby">%1$s dışındasın; yakındaki tehlikeler sadece %1$s içinde gösterilir.</string>
+
+    <!-- Sunucu (FastAPI) hataları -->
+    <string name="api_status_not_configured">Adres tanımlı değil</string>
+    <string name="api_status_unknown">Henüz denenmedi</string>
+    <string name="api_status_failed">Ulaşılamıyor</string>
+    <string name="api_error_not_configured">Sunucu adresi tanımlı değil (local.properties → safezone.apiBaseUrl).</string>
+    <string name="api_error_timeout">Sunucu yanıt vermedi (zaman aşımı).</string>
+    <string name="api_error_unreachable">Sunucuya ulaşılamıyor. start_backend.bat açık mı, adres ve ağ doğru mu?</string>
+    <string name="api_error_cleartext">HTTP bağlantısı engellendi (yalnızca debug derlemede izinli).</string>
+    <string name="api_error_rejected">Sunucu kaydı reddetti (geçersiz veri, HTTP 422).</string>
+    <string name="api_error_http">Sunucu hatası (HTTP %1$d).</string>
+    <string name="api_error_invalid_response">Sunucudan beklenmeyen yanıt geldi.</string>
+    <string name="api_error_unexpected">Beklenmeyen bir hata oluştu.</string>
+
+    <!-- Sensör (ESP32 + MPU6050) ekranı -->
+    <string name="home_sensor">Sensör</string>
+    <string name="experimental">deneysel</string>
+    <string name="sensor_title">Canlı sensör (ESP32)</string>
+    <string name="sensor_section_connection">Bağlantı</string>
+    <string name="sensor_source">Kaynak</string>
+    <string name="sensor_source_bluetooth">Bluetooth</string>
+    <string name="sensor_source_bridge">PC köprüsü</string>
+    <string name="sensor_source_bridge_note">PC köprüsü: bilgisayar ESP32\'ye kendi Bluetooth\'u ile bağlanır ve GERÇEK paketleri değiştirmeden bu uygulamaya iletir (ble_bridge.py). Emülatörde gerçek Bluetooth olmadığı için test yoludur; sadece debug derlemede vardır.</string>
+    <string name="sensor_connect">Bağlan</string>
+    <string name="sensor_disconnect">Bağlantıyı kes</string>
+    <string name="sensor_grant_bluetooth">Bluetooth izni ver</string>
+    <string name="sensor_phase">Durum</string>
+    <string name="sensor_phase_idle">Bağlı değil</string>
+    <string name="sensor_phase_scanning">ESP32 aranıyor…</string>
+    <string name="sensor_phase_connecting">Bağlanıyor…</string>
+    <string name="sensor_phase_connected">Veri alınıyor</string>
+    <string name="sensor_phase_waiting">Yeniden denenecek: %1$d sn</string>
+    <string name="sensor_device">Cihaz</string>
+    <string name="sensor_firmware">Firmware</string>
+    <string name="sensor_rate">Paket hızı</string>
+    <string name="sensor_rate_value">%1$.1f Hz (beklenen %2$d)</string>
+    <string name="sensor_packets">Paketler</string>
+    <string name="sensor_packets_value">%1$d alındı, %2$d kayıp (%3$.1f%%)</string>
+    <string name="sensor_last_packet">Son paket</string>
+    <string name="sensor_last_packet_value">%1$.1f sn önce</string>
+    <string name="sensor_section_live">Canlı veri (sensör eksenleri)</string>
+    <string name="sensor_accel">İvme (g)</string>
+    <string name="sensor_gyro">Açısal hız (°/sn)</string>
+    <string name="sensor_xyz">X %1$+.3f   Y %2$+.3f   Z %3$+.3f</string>
+    <string name="sensor_xyz_gyro">X %1$+.1f   Y %2$+.1f   Z %3$+.1f</string>
+    <string name="sensor_accel_mag">Toplam ivme</string>
+    <string name="sensor_accel_mag_value">%1$.3f g</string>
+    <string name="sensor_chart_caption">Toplam ivme, son 5 sn (durgunken ≈ 1 g)</string>
+    <string name="sensor_no_data">Henüz veri yok. Gerçek veri gelmeden değer gösterilmez.</string>
+
+    <string name="sensor_error_bt_unavailable">Bu cihazda Bluetooth LE yok.</string>
+    <string name="sensor_error_no_permission">Bluetooth izni verilmedi. Aşağıdaki butonla izin ver.</string>
+    <string name="sensor_error_bt_off">Bluetooth kapalı. Telefonun Bluetooth\'unu aç.</string>
+    <string name="sensor_error_not_found">SafeZone_Moto bulunamadı (15 sn). ESP32 açık ve yakında mı? Yeni firmware yüklü mü?</string>
+    <string name="sensor_error_connect_failed">Bağlantı kurulamadı (kod %1$d).</string>
+    <string name="sensor_error_legacy">ESP32\'de ESKİ kod (sketch_dec6a) çalışıyor. esp32/safezone_moto_ble firmware\'ini yükle.</string>
+    <string name="sensor_error_missing_service">Cihazda SafeZone sensör servisi yok. Doğru firmware yüklü mü?</string>
+    <string name="sensor_error_info">Cihaz bilgisi okunamadı.</string>
+    <string name="sensor_error_protocol">Firmware protokol sürümü uyumsuz. Uygulamayı ve firmware\'i birlikte güncelle.</string>
+    <string name="sensor_error_mpu">ESP32 çalışıyor ama MPU6050 okunamıyor. Kabloları (SDA=21, SCL=22, 3.3V, GND) kontrol et.</string>
+    <string name="sensor_error_lost">Bağlantı koptu.</string>
+    <string name="sensor_error_no_data">Bağlı ama 3 sn\'dir veri gelmiyor.</string>
+    <string name="sensor_error_bridge_unreachable">PC köprüsüne ulaşılamadı. Bilgisayarda start_ble_bridge.bat çalışıyor mu?</string>
+    <string name="sensor_error_bridge_waiting">PC köprüsü çalışıyor ama ESP32\'ye bağlı değil: %1$s</string>
+
+    <string name="analysis_section">Yol analizi (XGBoost, deneysel)</string>
+    <string name="analysis_note">Model, iPhone ile toplanmış bir veri setinden eğitildi ve etiketler olay bazında değil sürüş bazında verilmiş. Sonuçlar deneyseldir; yanlış alarm verebilir.</string>
+    <string name="analysis_calibration">Kalibrasyon</string>
+    <string name="analysis_cal_needs_axis">İleri ekseni seç</string>
+    <string name="analysis_cal_waiting">Hareketsiz bekle (yukarı yön ölçülüyor)</string>
+    <string name="analysis_cal_invalid">Seçilen eksen dikey; başka eksen seç</string>
+    <string name="analysis_cal_ready">Hazır</string>
+    <string name="analysis_forward_axis">Motosikletin ilerisine bakan kart ekseni</string>
+    <string name="analysis_forward_hint">Kart üzerindeki X/Y oklarına bak. Z = kartın çip tarafı (üstü).</string>
+    <string name="analysis_up">Ölçülen yukarı yön (sensör ekseni)</string>
+    <string name="analysis_gyro_bias">Ölçülen jiroskop sapması (çıkarılır)</string>
+    <string name="analysis_recalibrate">Yeniden kalibre et (yukarı yön + jiroskop sapması)</string>
+    <string name="analysis_recalibrate_hint">Montajı değiştirdiysen motosiklet dururken bas; ~2 sn hareketsiz kalmalı.</string>
+    <string name="analysis_status">Tahmin</string>
+    <string name="analysis_block_not_running">Sürüş başlayınca çalışır</string>
+    <string name="analysis_block_no_data">Sensör verisi bekleniyor</string>
+    <string name="analysis_block_calibrating">Kalibrasyon tamamlanmadı</string>
+    <string name="analysis_block_no_speed">GPS hızı yok: hız modelin girdisi, uydurulmaz</string>
+    <string name="analysis_block_no_server">Sunucu adresi tanımlı değil</string>
+    <string name="analysis_window">Pencere: %1$d/10 örnek (5 Hz)</string>
+    <string name="analysis_result_normal">Normal yol — %1$.0f%% güven</string>
+    <string name="analysis_result_anomaly">Yol anomalisi — %1$.0f%% güven</string>
+    <string name="analysis_result_meta">%1$s, hız %2$.0f km/sa</string>
+    <string name="analysis_counts">%1$d tahmin, %2$d anomali, %3$d otomatik kayıt</string>
+    <string name="analysis_error">/predict hatası: %1$s</string>
+    <string name="analysis_auto_record">Anomalide otomatik tehlike kaydı</string>
+    <string name="analysis_auto_record_rules">Koşullar: güven ≥ yüzde 80, hız ≥ 10 km/sa, güncel GPS konumu, Kocaeli içi, önceki kayıttan 15 sn ve 30 m sonra.</string>
+    <string name="auto_created">Son otomatik kayıt: #%1$d (%2$s)</string>
+    <string name="auto_failed">Son otomatik kayıt başarısız: %1$s</string>
+    <string name="auto_skip_low_confidence">Kayıt yapılmadı: güven yüzde 80\'in altında</string>
+    <string name="auto_skip_too_slow">Kayıt yapılmadı: hız 10 km/sa altında</string>
+    <string name="auto_skip_no_location">Kayıt yapılmadı: GPS konumu yok</string>
+    <string name="auto_skip_stale_location">Kayıt yapılmadı: GPS konumu eski</string>
+    <string name="auto_skip_outside_region">Kayıt yapılmadı: Kocaeli dışında</string>
+    <string name="auto_skip_cooldown">Kayıt yapılmadı: son kayıttan 15 sn geçmedi</string>
+    <string name="auto_skip_too_close">Kayıt yapılmadı: son kayda 30 m\'den yakın</string>
+</resources>

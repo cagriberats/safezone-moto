@@ -1,0 +1,9 @@
+# Bu satırları local.properties dosyasına ekleyin (sdk.dir satırını Android Studio kendisi yazar).
+# local.properties GitHub'a yüklenmez.
+
+# Emülatör: 10.0.2.2 = bu bilgisayar
+safezone.apiBaseUrl.emulator=http://10.0.2.2:8000/
+# Gerçek telefon (aynı Wi-Fi): bilgisayarın Wi-Fi IP'si (ipconfig ile bakın)
+safezone.apiBaseUrl.device=http://192.168.1.101:8000/
+# Emülatörde ESP32 verisi için PC köprüsü (server/start_ble_bridge.bat)
+safezone.sensorBridge=10.0.2.2:8765

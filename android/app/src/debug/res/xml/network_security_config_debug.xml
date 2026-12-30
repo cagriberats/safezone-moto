@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GELİŞTİRME AYARI, ÜRETİM ÇÖZÜMÜ DEĞİL.
+     Debug derlemede şifresiz HTTP'ye izin verir (yerel FastAPI: http://<bilgisayar-ip>:8000).
+     Gerçek kullanımda sunucu HTTPS arkasına alınmalı ve bu izin kaldırılmalıdır. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
