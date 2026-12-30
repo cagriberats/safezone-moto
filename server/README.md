@@ -52,7 +52,7 @@ venv\Scripts\python.exe -m unittest discover -s tests
 
 ## Kaynaklar
 
-- **Model, eğitim notebook'u, sunum ve tahmin çıktısı:** [Anna Kyloni, pothole-road-anomaly-telemetry-ml](https://github.com/Anna-Kyloni/pothole-road-anomaly-telemetry-ml). Yazarının izniyle eklenmiştir; ayrıntılar [MODEL.md](MODEL.md) dosyasında.
+- **Model, eğitim notebook'u, sunum ve tahmin çıktısı:** [Anna Kyloni, pothole-road-anomaly-telemetry-ml](https://github.com/Anna-Kyloni/pothole-road-anomaly-telemetry-ml). Hazır alınmıştır, bu projede eğitilmemiştir; hakları yazarına aittir. Ayrıntılar [MODEL.md](MODEL.md) dosyasında.
 - **Eğitim verisi:** Kaggle, `dextergoes/pothole-sensor-data`
 - **Kocaeli il sınırı:** [geoBoundaries](https://www.geoboundaries.org) (OpenStreetMap kaynaklı)
 - **Yol ağı ve harita verisi:** © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL 1.0. `routing/data/kocaeli_graph.npz` bu veriden türetilmiştir.

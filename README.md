@@ -63,7 +63,7 @@ gradlew.bat testDebugUnitTest
 
 ## Kaynaklar
 
-- **Model, eğitim notebook'u, sunum ve tahmin çıktısı:** [Anna Kyloni](https://github.com/Anna-Kyloni/pothole-road-anomaly-telemetry-ml), yazarının izniyle. Ayrıntılar: [`server/MODEL.md`](server/MODEL.md)
+- **Model, eğitim notebook'u, sunum ve tahmin çıktısı:** [Anna Kyloni](https://github.com/Anna-Kyloni/pothole-road-anomaly-telemetry-ml). Hazır alınmıştır, bu projede eğitilmemiştir; hakları yazarına aittir. Ayrıntılar: [`server/MODEL.md`](server/MODEL.md)
 - **Yol verisi:** © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL 1.0
 - **Harita görüntüsü:** [OpenFreeMap](https://openfreemap.org)
 - **Kocaeli il sınırı:** [geoBoundaries](https://www.geoboundaries.org)
